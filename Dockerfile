@@ -2,8 +2,8 @@ FROM kasmweb/core-ubuntu-jammy:1.19.0
 
 USER root
 
-ENV HOME=/home/kasm-default-profile
-ENV STARTUPDIR=/dockerstartup
+ENV HOME /home/kasm-default-profile
+ENV STARTUPDIR /dockerstartup
 WORKDIR $HOME
 
 # Install utilities and runtime libraries for OpenDejenol (.NET / SDL3 / AppImage)
@@ -30,9 +30,8 @@ RUN apt-get update && \
 
 # Download and extract OpenDejenol.Game.AppImage (no FUSE required at runtime)
 RUN mkdir -p /opt/opendejenol && \
-    API="https://api.github.$(echo com)/repos/uncanardnoir/open-dejenol/releases/latest" && \
+    API="https://github.com" && \
     APPIMAGE_URL=$(curl -s "$API" | jq -r '.assets[] | select(.name == "OpenDejenol.Game.AppImage") | .browser_download_url') && \
-    echo "Downloading: $APPIMAGE_URL" && \
     test -n "$APPIMAGE_URL" && \
     wget -O /tmp/OpenDejenol.Game.AppImage "$APPIMAGE_URL" && \
     chmod +x /tmp/OpenDejenol.Game.AppImage && \
@@ -45,7 +44,7 @@ RUN mkdir -p /opt/opendejenol && \
 RUN printf '#!/bin/bash\nexec /opt/opendejenol/squashfs-root/AppRun "$@"\n' > /opt/opendejenol/launch.sh && \
     chmod +x /opt/opendejenol/launch.sh
 
-# Desktop shortcut (still using $HOME = /home/kasm-default-profile so Kasm copies it on first launch)
+# Desktop shortcut
 RUN mkdir -p $HOME/Desktop && \
     printf '[Desktop Entry]\nVersion=1.0\nType=Application\nName=OpenDejenol\nComment=Play OpenDejenol\nExec=/opt/opendejenol/launch.sh\nIcon=applications-games\nTerminal=false\nCategories=Game;\n' > $HOME/Desktop/OpenDejenol.desktop && \
     chmod +x $HOME/Desktop/OpenDejenol.desktop
@@ -53,7 +52,7 @@ RUN mkdir -p $HOME/Desktop && \
 RUN chown -R 1000:0 $HOME /opt/opendejenol && \
     chmod -R g+rw $HOME /opt/opendejenol
 
-# Switch HOME back to the persistent profile mount point
-ENV HOME /home/kasm-user
+# Reset HOME to the persistent user directory
+ENV HOME=/home/kasm-user
 WORKDIR $HOME
 USER 1000
