@@ -1,0 +1,31 @@
+{
+  "friendly_name": "OpenDejenol",
+  "image_src": "https://githubusercontent.com",
+  "description": "Play OpenDejenol in a browser-based desktop session with persistent save data.",
+  "cores": 2,
+  "memory": 2768,
+  "gpu_count": 0,
+  "cpu_allocation_method": "Inherit",
+  "docker_registry": "",
+  "categories": [
+    "Games"
+  ],
+  "require_gpu": false,
+  "enabled": true,
+  "image_type": "Container",
+  "name": "local/open-dejenol:1.19.0",
+  "persistent_profile_path": "/mnt/kasm_profiles/{username}/{image_id}",
+  "architecture": [
+    "amd64"
+  ],
+  "compatibility": [
+    {
+      "version": "1.19.x",
+      "image": "local/open-dejenol:1.19.0",
+      "uncompressed_size_mb": 2200,
+      "available_tags": [
+        "1.19.0"
+      ]
+    }
+  ]
+}
