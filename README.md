@@ -6,7 +6,7 @@ A custom [Kasm Workspaces](https://kasmweb.com) image that runs [OpenDejenol](ht
 
 1. **Clone this repository** on your Kasm host:
    ```bash
-   git clone https://github.com<sarcouth>/kasm-opendejenol.git
+   git clone https://github.com/sarcouth/kasm-opendejenol.git
    cd kasm-opendejenol
    ```
 
