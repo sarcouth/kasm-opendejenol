@@ -1,6 +1,6 @@
 # OpenDejenol for Kasm Workspaces
 
-A custom [Kasm Workspaces](https://kasmweb.com) image that runs [OpenDejenol](https://github.com) in a browser-based desktop session with persistent game data.
+A custom [Kasm Workspaces](https://kasmweb.com) image that runs [OpenDejenol](https://github.com/uncanardnoir/open-dejenol) in a browser-based desktop session with persistent game data.
 
 ## Quick Start
 
