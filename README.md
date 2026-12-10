@@ -27,6 +27,6 @@ A custom [Kasm Workspaces](https://kasmweb.com) image that runs [OpenDejenol](ht
 Launch the workspace, open **OpenDejenol** from the desktop shortcut, and provide your game install files when prompted. Because `/home/kasm-user` is mapped to your Kasm Persistent Profile, your imported files and saves will persist across sessions.
 
 ## Updating when open-dejenol doesnt
-Sometimes open-dejenol will not prompt to update its version automatically on load
+Sometimes open-dejenol will not prompt to update its version automatically on load.
 To manually update, on your kasm instance run the following
 docker build --no-cache -t local/open-dejenol:1.19.0 .
