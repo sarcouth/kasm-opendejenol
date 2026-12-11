@@ -2,6 +2,9 @@
 
 A custom [Kasm Workspaces](https://kasmweb.com) image that runs [OpenDejenol](https://github.com/uncanardnoir/open-dejenol) in a browser-based desktop session with persistent game data.
 
+This allows playing the 1995 game "Mordor: the depths of Dejenol" anywhere with a browser when self-hosted through KasmWeb.
+Many thanks to uncanardnoir for his work on making Mordor playable on modern computers via open-dejenol!
+
 ## Quick Start
 
 1. **Clone this repository** on your Kasm host:
