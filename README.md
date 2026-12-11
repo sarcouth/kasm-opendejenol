@@ -34,4 +34,3 @@ Sometimes open-dejenol will not prompt to update its version automatically on lo
 To manually update, on your kasm instance run the following command in a terminal:
 ```bash
 docker build --no-cache -t local/open-dejenol:1.19.0 .
-```
